@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Portal Rumah Sakit Bengkayang</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #181818;
+    color: #fff;
+    display: flex;
+    height: 100vh;
+  }
+  /* Container kiri login */
+  .left-panel {
+    background-color: #206836;
+    border-radius: 20px;
+    padding: 20px;
+    width: 300px;
+    margin: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .left-panel h2 {
+    background-color: #31c323;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+    font-weight: normal;
+  }
+  .left-panel input[type=text],
+  .left-panel input[type=password] {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: none;
+    border-radius: 4px;
+    background-color: #333;
+    color: #fff;
+  }
+  .left-panel button {
+    background-color: #333;
+    color: #fff;
+    padding: 10px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+  }
+  .left-panel .bottom-text {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-top: 10px;
+  }
+  .left-panel .bottom-text button {
+    background: none;
+    border: none;
+    color: #31c323;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  /* Container tengah menu */
+  .menu-panel {
+    background-color: #d7f2d7;
+    width: 150px;
+    border-radius: 20px;
+    margin: 20px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 20px;
+  }
+  .menu-panel img {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 15px;
+    background-color: #ccc;
+    border-radius: 15px;
+  }
+  .menu-panel button {
+    width: 140px;
+    margin: 5px 0;
+    border-radius: 20px;
+    border: none;
+    padding: 10px 6px;
+    background-color: #206836;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  /* Container kanan konten */
+  .content-panel {
+    background-color: #206836;
+    border-radius: 20px;
+    margin: 20px;
+    flex-grow: 1;
+    padding: 15px;
+    color: #ddd;
+    overflow-y: auto;
+  }
+  .header-content {
+    background-color: #ccc;
+    border-radius: 20px 20px 0 0;
+    padding: 10px 20px;
+    color: #333;
+    font-weight: bold;
+    font-size: 18px;
+    margin: -15px -15px 15px -15px;
+  }
+  label {
+    display: block;
+    margin-top: 10px;
+  }
+  select, input[type=text], input[type=number], input[type=password], input[type=email] {
+    width: 90%;
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 6px;
+    border: none;
+  }
+  .btn-primary {
+    margin-top: 15px;
+    padding: 10px 15px;
+    background-color: #31c323;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+  }
+  .product-card {
+    background: #2d5d2d;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+  }
+  .product-card img {
+    width: 60px;
+    height: 60px;
+    border-radius: 6px;
+    margin-right: 10px;
+  }
+  .product-info {
+    flex-grow: 1;
+  }
+  .filter-section {
+    margin: 10px 0;
+  }
+  .cart {
+    background: #31c323;
+    color: #000;
+    padding: 10px;
+    border-radius: 12px;
+    margin-top: 15px;
+  }
+  .cart ul {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+  }
+  .cart ul li {
+    margin-bottom: 5px;
+  }
+  .payment-section {
+    margin-top: 15px;
+  }
+  .info-box {
+    background: #2d5d2d;
+    padding: 15px;
+    border-radius: 12px;
+    margin-top: 15px;
+  }
+</style>
+</head>
+<body>
+
+<!-- KIRI: LOGIN/BUAT AKUN -->
+<div class="left-panel" id="login-panel">
+  <h2>portal login pelayanan rumah sakit kabupaten bengkayang</h2>
+  <div id="login-form">
+    <input type="text" id="login-username" placeholder="username" />
+    <input type="password" id="login-password" placeholder="password" />
+    <button onclick="loginUser()">login</button>
+    <div class="bottom-text">
+      <span>belum punya akun?</span> 
+      <button onclick="showCreateAccount()">buat akun</button>
+    </div>
+  </div>
+  <div id="create-account-form" style="display:none;">
+    <input type="text" id="create-username" placeholder="username baru" />
+    <input type="password" id="create-password" placeholder="password baru" />
+    <input type="password" id="create-password-confirm" placeholder="konfirmasi password" />
+    <button onclick="createAccount()">buat akun</button>
+    <div class="bottom-text">
+      <button onclick="showLogin()">kembali ke login</button>
+    </div>
+  </div>
+</div>
+
+<!-- TENGAH: MENU NAV -->
+<div class="menu-panel" id="menu-panel" style="display:none;">
+  <img src="#" alt="profill" />
+  <button onclick="showSection('pemeriksaan')">pemeriksaan online</button>
+  <button onclick="showSection('apotek')">apotek online</button>
+  <button onclick="showSection('administrasi')">administrasi dan pembayaran</button>
+  <button onclick="showSection('bpjs')">cek bpjs dan pembayaran bpjs</button>
+  <button onclick="showSection('loket')">loket pendaftaran dan pelayanan online</button>
+  <button onclick="logoutUser()">logout</button>
+</div>
+
+<!-- KANAN: KONTEN -->
+<div class="content-panel" id="content-panel">
+  <div class="header-content">
+    rumah sakit kabupaten bengkayang<br />
+    pelayanan dan kenyamanan pasien adalah tanggung jawab kami
+  </div>
+  <div id="content-area">
+    <!-- Konten dinamis -->
+    <p>Silakan login terlebih dahulu untuk menggunakan pelayanan.</p>
+  </div>
+</div>
+
+
+<script>
+  // Dummy users database
+  const usersDB = [
+    { username: 'user1', password: 'pass1' }
+  ];
+
+  let currentUser = null;
+  let cart = [];
+
+  function showCreateAccount() {
+    document.getElementById('login-form').style.display = 'none';
+    document.getElementById('create-account-form').style.display = 'block';
+  }
+  function showLogin() {
+    document.getElementById('create-account-form').style.display = 'none';
+    document.getElementById('login-form').style.display = 'block';
+  }
+  function loginUser() {
+    const username = document.getElementById('login-username').value.trim();
+    const password = document.getElementById('login-password').value.trim();
+    if(!username || !password) {
+      alert("Username dan password wajib diisi!");
+      return;
+    }
+
+    const user = usersDB.find(u => u.username === username && u.password === password);
+    if(user) {
+      currentUser = user;
+      alert('Login berhasil');
+      document.getElementById('login-panel').style.display = 'none';
+      document.getElementById('menu-panel').style.display = 'flex';
+      showSection('pemeriksaan');
+    } else {
+      alert('Username atau password salah');
+    }
+  }
+  function createAccount() {
+    const username = document.getElementById('create-username').value.trim();
+    const password = document.getElementById('create-password').value.trim();
+    const passwordConfirm = document.getElementById('create-password-confirm').value.trim();
+    if(!username || !password || !passwordConfirm) {
+      alert("Semua bidang harus diisi!");
+      return;
+    }
+    if(password !== passwordConfirm) {
+      alert("Password dan konfirmasi password tidak sama!");
+      return;
+    }
+    if(usersDB.find(u => u.username === username)) {
+      alert("Username sudah ada!");
+      return;
+    }
+    usersDB.push({username, password});
+    alert("Akun berhasil dibuat! Silakan login.");
+    showLogin();
+  }
+  function logoutUser() {
+    currentUser = null;
+    document.getElementById('menu-panel').style.display = 'none';
+    document.getElementById('login-panel').style.display = 'flex';
+    document.getElementById('content-area').innerHTML = `<p>Silakan login terlebih dahulu untuk menggunakan pelayanan.</p>`;
+  }
+
+  function showSection(section) {
+    switch(section) {
+      case 'pemeriksaan':
+        showPemeriksaanOnline();
+        break;
+      case 'apotek':
+        showApotekOnline();
+        break;
+      case 'administrasi':
+        showAdministrasi();
+        break;
+      case 'bpjs':
+        showBPJS();
+        break;
+      case 'loket':
+        showLoket();
+        break;
+      default:
+        document.getElementById('content-area').innerHTML = '';
+    }
+  }
+
+  // PEMERIKSAAN ONLINE
+  const dokterSpesialis = [
+    { id: 1, name: "Dokter Umum" },
+    { id: 2, name: "Dokter Penyakit Dalam" },
+    { id: 3, name: "Dokter Anak" },
+    { id: 4, name: "Dokter Gigi" },
+    { id: 5, name: "Dokter Kulit" }
+  ];
+
+  const jenisPenyakit = {
+    1: ["Batuk", "Demam", "Flu"],
+    2: ["Diabetes", "Hipertensi", "Asma"],
+    3: ["Demam Anak", "Gizi Buruk", "Imunisasi"],
+    4: ["Sakit Gigi", "Gusi Radang"],
+    5: ["Jerawat", "Eksim", "Kulit Kering"]
+  };
+
+  function showPemeriksaanOnline() {
+    let html = `<h3>Pemeriksaan Online</h3>`;
+    html += `<label>Pilih Dokter Spesialis:</label>`;
+    html += `<select id="select-dokter" onchange="tampilkanJenisPenyakit()">`;
+    html += `<option value="">-- Pilih Dokter --</option>`;
+    dokterSpesialis.forEach(d => {
+      html += `<option value="${d.id}">${d.name}</option>`;
+    })
+    html += `</select>`;
+
+    html += `<label>Pilih Jenis Penyakit:</label>`;
+    html += `<select id="select-penyakit" disabled><option value="">-- Pilih Penyakit --</option></select>`;
+
+    html += `<button class="btn-primary" onclick="mulaiKonsultasi()">Mulai Konsultasi</button>`;
+
+    html += `<div id="hasil-konsultasi" style="margin-top:15px;"></div>`;
+
+    document.getElementById('content-area').innerHTML = html;
+  }
+
+  function tampilkanJenisPenyakit() {
+    const dokterId = document.getElementById('select-dokter').value;
+    const selectPenyakit = document.getElementById('select-penyakit');
+    selectPenyakit.innerHTML = '<option value="">-- Pilih Penyakit --</option>';
+    if(dokterId && jenisPenyakit[dokterId]) {
+      jenisPenyakit[dokterId].forEach(p => {
+        selectPenyakit.innerHTML += `<option value="${p}">${p}</option>`;
+      });
+      selectPenyakit.disabled = false;
+    } else {
+      selectPenyakit.disabled = true;
+    }
+    document.getElementById('hasil-konsultasi').innerHTML = '';
+  }
+
+  function mulaiKonsultasi() {
+    const dokterId = document.getElementById('select-dokter').value;
+    const penyakit = document.getElementById('select-penyakit').value;
+    if(!dokterId) {
+      alert("Pilih dokter spesialis terlebih dahulu");
+      return;
+    }
+    if(!penyakit) {
+      alert("Pilih jenis penyakit terlebih dahulu");
+      return;
+    }
+    const dokterName = dokterSpesialis.find(d => d.id == dokterId).name;
+    const konsultasiText = `
+      <h4>Konsultasi dengan ${dokterName}</h4>
+      <p>Anda memilih penyakit: <b>${penyakit}</b>. Silakan tulis keluhan Anda secara singkat di bawah:</p>
+      <textarea id="keluhan" rows="4" style="width:90%; border-radius: 8px; padding: 8px; font-size: 14px;"></textarea><br/>
+      <button class="btn-primary" onclick="kirimKonsultasi()">Kirim Konsultasi</button>
+    `;
+    document.getElementById('hasil-konsultasi').innerHTML = konsultasiText;
+  }
+
+  function kirimKonsultasi() {
+    const keluhan = document.getElementById('keluhan').value.trim();
+    if(!keluhan) {
+      alert("Tuliskan keluhan sebelum mengirim konsultasi");
+      return;
+    }
+    alert("Konsultasi berhasil dikirim. Dokter akan menghubungi Anda segera.");
+    document.getElementById('hasil-konsultasi').innerHTML = '';
+  }
+
+  // APLIKASI APOTEK ONLINE
+  const daftarObat = [
+    { id: 1, nama: "Paracetamol", gambar: "https://via.placeholder.com/60?text=Paracetamol", kegunaan: "Obat penurun demam", harga: 5000 },
+    { id: 2, nama: "Amoxicillin", gambar: "https://via.placeholder.com/60?text=Amoxicillin", kegunaan: "Antibiotik", harga: 15000 },
+    { id: 3, nama: "Vitamin C", gambar: "https://via.placeholder.com/60?text=Vitamin+C", kegunaan: "Meningkatkan daya tahan tubuh", harga: 10000 },
+    { id: 4, nama: "Ibuprofen", gambar: "https://via.placeholder.com/60?text=Ibuprofen", kegunaan: "Obat anti-inflamasi", harga: 8000 },
+    { id: 5, nama: "Obat Flu", gambar: "https://via.placeholder.com/60?text=Obat+Flu", kegunaan: "Mengurangi gejala flu", harga: 12000 }
+  ];
+
+  function showApotekOnline() {
+    cart = [];
+    let html = `<h3>Apotek Online</h3>`;
+    html += `
+      <input type="text" id="search-obat" placeholder="Cari obat..." style="width:90%; padding:6px; border-radius:8px; border:none; margin-bottom:10px;" oninput="renderDaftarObat()"/>
+      <select id="filter-obat" onchange="renderDaftarObat()" style="width: 90%; padding:6px; border-radius:8px; border:none; margin-bottom: 10px;">
+        <option value="">Filter berdasarkan kegunaan</option>
+        <option value="penurun demam">Penurun demam</option>
+        <option value="antibiotik">Antibiotik</option>
+        <option value="daya tahan tubuh">Daya tahan tubuh</option>
+        <option value="anti-inflamasi">Anti inflamasi</option>
+        <option value="flu">Obat flu</option>
+      </select>
+      <div id="list-obat"></div>
+      <div class="cart" id="cart-section">
+        <h4>Keranjang Belanja</h4>
+        <ul id="cart-list"></ul>
+        <div id="total-harga">Total: Rp0</div>
+      </div>
+      <div class="payment-section" id="payment-section" style="display:none;">
+        <h4>Payment Gateway</h4>
+        <label>Pilih Metode Pembayaran:</label>
+        <select id="payment-method">
+          <option value="bank">Transfer Bank</option>
+          <option value="gopay">GoPay</option>
+          <option value="ovo">OVO</option>
+          <option value="dana">Dana</option>
+        </select>
+        <button class="btn-primary" onclick="processPayment()">Bayar</button>
+      </div>
+    `;
+    document.getElementById('content-area').innerHTML = html;
+    renderDaftarObat();
+  }
+
+  function renderDaftarObat() {
+    const searchText = document.getElementById('search-obat').value.toLowerCase();
+    const filterText = document.getElementById('filter-obat').value.toLowerCase();
+    let filtered = daftarObat.filter(o => o.nama.toLowerCase().includes(searchText));
+    if(filterText) {
+      // Filter dari kegunaan yang mengandung kata kunci filter
+      filtered = filtered.filter(o => o.kegunaan.toLowerCase().includes(filterText));
+    }
+    let html = '';
+    if(filtered.length === 0) {
+      html = '<p>Obat tidak ditemukan.</p>';
+    } else {
+      filtered.forEach(obat => {
+        html += `
+          <div class="product-card">
+            <img src="${obat.gambar}" alt="${obat.nama}" />
+            <div class="product-info">
+              <b>${obat.nama}</b><br/>
+              Kegunaan: ${obat.kegunaan}<br/>
+              Harga: Rp${obat.harga.toLocaleString()}
+            </div>
+            <button onclick="addToCart(${obat.id})" title="Tambah ke keranjang" style="background:#31c323; color:#000; border-radius:8px; border:none; padding:6px; cursor:pointer;">
+              +
+            </button>
+          </div>
+        `;
+      });
+    }
+    document.getElementById('list-obat').innerHTML = html;
+    renderCart();
+  }
+
+  function addToCart(id) {
+    const item = daftarObat.find(o => o.id === id);
+    if(!item) return;
+    const cartItem = cart.find(c => c.id === id);
+    if(cartItem) {
+      cartItem.qty++;
+    } else {
+      cart.push({...item, qty: 1});
+    }
+    renderCart();
+  }
+
+  function renderCart() {
+    const ul = document.getElementById('cart-list');
+    ul.innerHTML = '';
+    let total = 0;
+    cart.forEach(item => {
+      total += item.harga * item.qty;
+      ul.innerHTML += `<li>${item.nama} x${item.qty} - Rp${(item.harga*item.qty).toLocaleString()} <button onclick="removeFromCart(${item.id})" style="background:none; color:red; border:none; cursor:pointer;">x</button></li>`;
+    });
+    document.getElementById('total-harga').textContent = `Total: Rp${total.toLocaleString()}`;
+
+    // Show payment section if cart not empty
+    document.getElementById('payment-section').style.display = cart.length > 0 ? 'block' : 'none';
+  }
+
+  function removeFromCart(id) {
+    cart = cart.filter(item => item.id !== id);
+    renderCart();
+  }
+
+  function processPayment() {
+    if(cart.length === 0) {
+      alert("Keranjang belanja kosong!");
+      return;
+    }
+    const method = document.getElementById('payment-method').value;
+    alert(`Pembayaran dengan metode "${method}" berhasil diproses. Terima kasih telah berbelanja di Apotek Online.`);
+    cart = [];
+    renderCart();
+  }
+
+
+  // ADMINISTRASI DAN PEMBAYARAN
+  function showAdministrasi() {
+    let html = '<h3>Administrasi dan Pelayanan</h3>';
+    html += `
+      <label>Jenis Kamar:</label>
+      <select id="jenis-kamar">
+        <option value="">Pilih Jenis Kamar</option>
+        <option value="VIP">VIP - Rp500,000 / malam</option>
+        <option value="Kelas 1">Kelas 1 - Rp300,000 / malam</option>
+        <option value="Kelas 2">Kelas 2 - Rp200,000 / malam</option>
+        <option value="Kelas 3">Kelas 3 - Rp100,000 / malam</option>
+      </select>
+      <label>Biaya Berobat (Rp):</label>
+      <input type="number" id="biaya-berobat" min="0" placeholder="Masukkan biaya berobat"/>
+      <label>Biaya Perawatan (Rp):</label>
+      <input type="number" id="biaya-perawatan" min="0" placeholder="Masukkan biaya perawatan"/>
+      <button class="btn-primary" onclick="prosesAdministrasi()">Proses Pembayaran</button>
+      <div id="result-administrasi" style="margin-top: 15px;"></div>
+      <div class="payment-section" id="payment-admin-section" style="display:none;">
+        <h4>Payment Gateway</h4>
+        <label>Pilih Metode Pembayaran:</label>
+        <select id="payment-admin-method">
+          <option value="bank">Transfer Bank</option>
+          <option value="gopay">GoPay</option>
+          <option value="ovo">OVO</option>
+          <option value="dana">Dana</option>
+        </select>
+        <button class="btn-primary" onclick="bayarAdministrasi()">Bayar</button>
+      </div>
+    `;
+    document.getElementById('content-area').innerHTML = html;
+  }
+
+  let totalAdministrasi = 0;
+  function prosesAdministrasi() {
+    const kamar = document.getElementById('jenis-kamar').value;
+    const biayaBerobat = Number(document.getElementById('biaya-berobat').value);
+    const biayaPerawatan = Number(document.getElementById('biaya-perawatan').value);
+    if(!kamar) {
+      alert('Pilih jenis kamar terlebih dahulu');
+      return;
+    }
+    if(biayaBerobat <= 0 || biayaPerawatan <= 0) {
+      alert('Masukkan biaya berobat dan perawatan dengan benar');
+      return;
+    }
+    // Extract harga dari opsi kamar
+    let hargaKamar = 0;
+    if(kamar.includes('VIP')) hargaKamar = 500000;
+    else if(kamar.includes('Kelas 1')) hargaKamar = 300000;
+    else if(kamar.includes('Kelas 2')) hargaKamar = 200000;
+    else if(kamar.includes('Kelas 3')) hargaKamar = 100000;
+
+    totalAdministrasi = hargaKamar + biayaBerobat + biayaPerawatan;
+    document.getElementById('result-administrasi').innerHTML = `
+      <p>Total biaya pelayanan:</p>
+      <ul>
+        <li>Kamar: Rp${hargaKamar.toLocaleString()}</li>
+        <li>Berobat: Rp${biayaBerobat.toLocaleString()}</li>
+        <li>Perawatan: Rp${biayaPerawatan.toLocaleString()}</li>
+        <li><b>Total: Rp${totalAdministrasi.toLocaleString()}</b></li>
+      </ul>
+    `;
+    document.getElementById('payment-admin-section').style.display = 'block';
+  }
+  function bayarAdministrasi() {
+    const metode = document.getElementById('payment-admin-method').value;
+    if(totalAdministrasi <=0) {
+      alert("Harap proses pembayaran terlebih dahulu");
+      return;
+    }
+    alert(`Pembayaran administrasi sebesar Rp${totalAdministrasi.toLocaleString()} dengan metode "${metode}" berhasil.`);
+    // Reset form
+    totalAdministrasi = 0;
+    showAdministrasi();
+  }
+
+
+  // CEK BPJS DAN PEMBAYARAN BPJS
+  let bpjsActive = false; // contoh nilai status bpjs untuk user
+  function showBPJS() {
+    let html = `<h3>Dashboard Pelayanan BPJS</h3>`;
+    html += `<p>Status BPJS Anda saat ini: <b>${bpjsActive ? "Aktif" : "Tidak Aktif"}</b></p>`;
+    html += `<button class="btn-primary" onclick="daftarBPJS()">Daftar BPJS</button>`;
+    if(bpjsActive) {
+      html += `<button class="btn-primary" style="margin-left:10px;" onclick="bayarBPJS()">Bayar BPJS</button>`;
+    }
+    document.getElementById('content-area').innerHTML = html;
+  }
+
+  function daftarBPJS() {
+    if(bpjsActive) {
+      alert("Anda sudah terdaftar BPJS");
+      return;
+    }
+    const nama = prompt("Masukkan nama lengkap untuk pendaftaran BPJS:");
+    if(nama) {
+      bpjsActive = true;
+      alert("Pendaftaran BPJS berhasil! Status Anda sekarang aktif.");
+      showBPJS();
+    }
+  }
+
+  function bayarBPJS() {
+    if(!bpjsActive) {
+      alert("Anda belum terdaftar BPJS");
+      return;
+    }
+    const jumlah = prompt("Masukkan jumlah pembayaran BPJS:");
+    if(jumlah && !isNaN(jumlah) && jumlah > 0) {
+      alert(`Pembayaran BPJS sebesar Rp${Number(jumlah).toLocaleString()} berhasil.`);
+    } else {
+      alert("Jumlah pembayaran tidak valid.");
+    }
+  }
+
+  // LOKET PENDAFTARAN DAN PELAYANAN ONLINE
+  let nomorAntrian = 0;
+  const infoRumahSakit = `
+    <h4>Informasi Rumah Sakit:</h4>
+    <ul>
+      <li>Pelayanan 24 Jam</li>
+      <li>Dokter Spesialis Lengkap</li>
+      <li>Laboratorium Modern</li>
+      <li>Pelayanan BPJS</li>
+      <li>Apotek Online</li>
+    </ul>
+  `;
+
+  function showLoket() {
+    let html = `<h3>Loket Pendaftaran dan Pelayanan Online</h3>`;
+    html += `<button class="btn-primary" onclick="ambilNomorAntrian()">Ambil Nomor Antrian</button>`;
+    html += `<div id="nomor-antrian" style="margin: 10px 0; font-weight: bold;"></div>`;
+    html += `
+      <h4>Pendaftaran Pasien Baru</h4>
+      <label>Nama Lengkap:</label>
+      <input type="text" id="nama-pasien" placeholder="Masukkan nama lengkap"/>
+      <label>Nomor KTP:</label>
+      <input type="text" id="ktp-pasien" placeholder="Masukkan nomor KTP"/>
+      <button class="btn-primary" onclick="daftarPasien()">Daftar Pasien</button>
+      <div id="info-pendaftaran" style="margin:10px 0;"></div>
+      ${infoRumahSakit}
+    `;
+    document.getElementById('content-area').innerHTML = html;
+  }
+
+  function ambilNomorAntrian() {
+    nomorAntrian++;
+    document.getElementById('nomor-antrian').textContent = `Nomor antrian Anda: ${nomorAntrian}`;
+  }
+
+  function daftarPasien() {
+    const nama = document.getElementById('nama-pasien').value.trim();
+    const ktp = document.getElementById('ktp-pasien').value.trim();
+    if(!nama || !ktp) {
+      alert('Nama dan nomor KTP harus diisi!');
+      return;
+    }
+    document.getElementById('info-pendaftaran').innerHTML = `<p>Pasien "${nama}" dengan nomor KTP "${ktp}" berhasil didaftarkan.</p>`;
+  }
+
+</script>
+
+</body>
+</html>
